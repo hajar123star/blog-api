@@ -1,0 +1,45 @@
+### ============================================
+### BASE URL
+### ============================================
+@baseUrl = http://localhost:3000
+
+
+### ============================================
+### 1. GET ALL USERS (to find valid user_id)
+### ============================================
+GET {{baseUrl}}/users
+
+
+### GET SINGLE POST BY ID GET {{baseUrl}}/posts/1
+
+### CREATE A NEW POST
+POST {{baseUrl}}/posts
+Content-Type: application/json
+
+{
+  "titre": "Article Sequelize Test",
+  "contenu": "Ceci est un test avec Sequelize ORM",
+  "user_id": 1,
+  "publie": true
+}
+
+###  DELETE POST 
+DELETE {{baseUrl}}/posts/1
+
+
+###  GET USER'S POSTS
+GET {{baseUrl}}/users/1/posts
+
+###  GET NON-EXISTENT POST (should 404)
+GET {{baseUrl}}/posts/999
+
+### CREATE POST 
+POST {{baseUrl}}/posts
+Content-Type: application/json
+
+{
+  "titre": "Hi",
+  "contenu": "Court",
+  "user_id": 1
+}
+
